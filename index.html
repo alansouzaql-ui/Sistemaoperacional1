@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavanderia Express - Sistema de Gestão</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <nav class="bg-blue-600 text-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-soap text-2xl animate-bounce"></i>
+                <span class="text-xl font-bold tracking-wider">Lavanderia Express</span>
+            </div>
+            <div class="text-sm font-medium">
+                <i class="fa-solid fa-calendar-days mr-1"></i> <span id="current-date"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium uppercase">Total de Pedidos</p>
+                    <p id="stat-total" class="text-3xl font-bold text-gray-800">0</p>
+                </div>
+                <i class="fa-solid fa-list-check text-blue-500 text-3xl opacity-40"></i>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-yellow-500 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium uppercase">Pendente/Lavando</p>
+                    <p id="stat-pending" class="text-3xl font-bold text-gray-800">0</p>
+                </div>
+                <i class="fa-solid fa-spinner text-yellow-500 text-3xl opacity-40"></i>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-green-500 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium uppercase">Prontos</p>
+                    <p id="stat-ready" class="text-3xl font-bold text-gray-800">0</p>
+                </div>
+                <i class="fa-solid fa-circle-check text-green-500 text-3xl opacity-40"></i>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-emerald-600 flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-gray-500 font-medium uppercase">Faturamento</p>
+                    <p id="stat-revenue" class="text-2xl font-bold text-gray-800">R$ 0,00</p>
+                </div>
+                <i class="fa-solid fa-hand-holding-dollar text-emerald-600 text-3xl opacity-40"></i>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-xl shadow-sm h-fit">
+                <h2 class="text-lg font-bold mb-4 flex items-center text-gray-700">
+                    <i class="fa-solid fa-plus-circle mr-2 text-blue-600"></i> Novo Pedido
+                </h2>
+                <form id="order-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Nome do Cliente</label>
+                        <input type="text" id="client-name" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: João Silva">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Telefone</label>
+                        <input type="tel" id="client-phone" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="(11) 99999-9999">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Tipo de Serviço</label>
+                            <select id="service-type" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="Kilo">Lavagem por Quilo</option>
+                                <option value="Unidade">Por Peça (Individual)</option>
+                                <option value="Secagem">Apenas Secagem</option>
+                                <option value="Edredom">Tapetes / Edredom</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Qtd / Peso (kg)</label>
+                            <input type="number" id="service-qty" min="1" value="1" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Valor Total (R$)</label>
+                        <input type="number" id="service-price" step="0.01" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="0,00">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Observações (Opcional)</label>
+                        <textarea id="order-notes" rows="2" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ex: Cuidado com o botão, entregar cabide..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition duration-200 shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-save"></i> Sal
